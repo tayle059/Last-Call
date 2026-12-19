@@ -10,10 +10,9 @@ namespace LastCall.World.Editor
     /// </summary>
     internal static class StreetMeshes
     {
-        public const float SidewalkHeight = 0.15f;
         private const float WaterHeight = -1f;
 
-        private static readonly GridPoint[] Sides =
+        internal static readonly GridPoint[] Sides =
         {
             new GridPoint(0, -1), new GridPoint(1, 0), new GridPoint(0, 1), new GridPoint(-1, 0)
         };
@@ -38,7 +37,9 @@ namespace LastCall.World.Editor
                     AddDrops(quads, plan, cell, HeightOf(here));
                 }
             }
-            return quads.ToMesh("Ground " + kind);
+            Mesh mesh = quads.ToMesh("Ground " + kind);
+            mesh.RecalculateTangents(); // For the grain of wet ground.
+            return mesh;
         }
 
         /// <summary>Roof and outer walls of one building, relative to the centre of the lot's first cell.</summary>
@@ -58,6 +59,15 @@ namespace LastCall.World.Editor
                 }
             }
             return quads.ToMesh("Lot " + lot.Id.ToString("00"));
+        }
+
+        /// <summary>One flat rectangle for each corner, right and up, as seen by someone facing it.</summary>
+        public static Mesh Panes(string name, IEnumerable<(Vector3 Corner, Vector3 Right, Vector3 Up)> panes)
+        {
+            var quads = new QuadList();
+            foreach ((Vector3 corner, Vector3 right, Vector3 up) in panes)
+                quads.Add(corner, right, up);
+            return quads.ToMesh(name);
         }
 
         /// <summary>A closed box.</summary>
@@ -99,7 +109,7 @@ namespace LastCall.World.Editor
             switch (kind)
             {
                 case CellKind.Sidewalk:
-                case CellKind.Alley: return SidewalkHeight;
+                case CellKind.Alley: return StreetGrid.SidewalkHeight;
                 case CellKind.Water: return WaterHeight;
                 default: return 0f;
             }

@@ -3,7 +3,10 @@
     "rootNamespace": "LastCall.World.Editor",
     "references": [
         "LastCall.Core",
-        "LastCall.World"
+        "LastCall.World",
+        "LastCall.Diagnostics",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
     ],
     "includePlatforms": [
         "Editor"

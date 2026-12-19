@@ -14,6 +14,7 @@ namespace LastCall.World
         public static readonly Color Water = new Color32(0x0E, 0x0F, 0x11, 0xFF);
         public static readonly Color Fog = new Color32(0x15, 0x16, 0x1A, 0xFF);
         public static readonly Color LampLight = new Color32(0xE8, 0xE2, 0xD6, 0xFF);
+        public static readonly Color Moonlight = new Color32(0xC4, 0xCA, 0xD4, 0xFF);
         public static readonly Color Accent = new Color32(0xF2, 0xA3, 0x3A, 0xFF);
 
         /// <summary>The colour a kind of map cell is drawn in.</summary>

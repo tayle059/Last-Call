@@ -2,7 +2,9 @@
     "name": "LastCall.World",
     "rootNamespace": "LastCall.World",
     "references": [
-        "LastCall.Core"
+        "LastCall.Core",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
