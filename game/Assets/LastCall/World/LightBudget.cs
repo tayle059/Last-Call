@@ -23,27 +23,32 @@ namespace LastCall.World
         private int[] _nearest;
         private int _qualityLevel = -1;
 
-        private void Start() => _camera = GetComponent<Camera>();
-
         // After everything has moved, so a light that comes into view is lit in the same frame.
         private void LateUpdate()
         {
+            // On the first frame rather than in Start, because the cars are made in another Start.
             if (_lights == null)
-                FindLights();
+                Watch(FindObjectsByType<Light>());
+            KeepWithinLimit();
+        }
+
+        /// <summary>Chooses the lights to look after. Moonlight is left alone.</summary>
+        public void Watch(Light[] lights)
+        {
+            _camera = GetComponent<Camera>();
+            _lights = System.Array.FindAll(lights, light => light.type != LightType.Directional);
+            _wanted = new bool[_lights.Length];
+            _inViewPositions = new Vector3[_lights.Length];
+            _inView = new int[_lights.Length];
+        }
+
+        /// <summary>Switches lights on and off to suit the view and the current quality level.</summary>
+        public void KeepWithinLimit()
+        {
             if (_qualityLevel != QualitySettings.GetQualityLevel())
                 ReadLimit();
             if (_nearest.Length < _lights.Length)
                 KeepNearestInView();
-        }
-
-        // On the first frame rather than in Start, because the cars are made in another Start.
-        private void FindLights()
-        {
-            Light[] all = FindObjectsByType<Light>();
-            _lights = System.Array.FindAll(all, light => light.type != LightType.Directional);
-            _wanted = new bool[_lights.Length];
-            _inViewPositions = new Vector3[_lights.Length];
-            _inView = new int[_lights.Length];
         }
 
         private void ReadLimit()

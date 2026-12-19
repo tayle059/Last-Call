@@ -61,6 +61,11 @@ namespace LastCall.Tests.EditMode
         }
 
         [Test]
+        public void TheTestStreetIsTheOnlySceneInTheBuild() =>
+            Assert.That(EditorBuildSettings.scenes.Select(s => s.path),
+                Is.EqualTo(new[] { "Assets/Scenes/TestStreet.unity" }));
+
+        [Test]
         public void NothingDesaturatesThePicture()
         {
             var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>("Assets/Settings/NoirVolume.asset");
