@@ -1,0 +1,17 @@
+{
+    "name": "LastCall.AI",
+    "rootNamespace": "LastCall.AI",
+    "references": [
+        "LastCall.Core",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

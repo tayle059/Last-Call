@@ -1,0 +1,20 @@
+{
+    "name": "LastCall.Build.Editor",
+    "rootNamespace": "LastCall.Build.Editor",
+    "references": [
+        "LastCall.Core",
+        "LastCall.World",
+        "LastCall.Diagnostics"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

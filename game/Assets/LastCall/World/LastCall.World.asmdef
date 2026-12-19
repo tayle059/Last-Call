@@ -1,0 +1,16 @@
+{
+    "name": "LastCall.World",
+    "rootNamespace": "LastCall.World",
+    "references": [
+        "LastCall.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

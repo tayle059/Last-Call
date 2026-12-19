@@ -1,6 +1,10 @@
-# .NET (core/)
-bin/
-obj/
+# .NET (core/), anchored so it cannot hide folders under game/Assets/
+/core/**/bin/
+/core/**/obj/
+
+# Editor and IDE settings
+.idea/
+.vscode/
 
 # Build output, test reports, tooling
 /Builds/
@@ -12,6 +16,7 @@ node_modules/
 /game/[Ll]ibrary/
 /game/[Tt]emp/
 /game/[Oo]bj/
+/game/[Bb]uild/
 /game/[Bb]uilds/
 /game/[Ll]ogs/
 /game/[Uu]ser[Ss]ettings/
